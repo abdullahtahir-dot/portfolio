@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Reveal, Tilt } from "@/components/Effects";
 
 const script = [
   { from: "customer", text: "Hi, my order #10482 still hasn't arrived. Where is it?" },
@@ -55,21 +56,25 @@ export default function Work() {
   return (
     <section id="work" className="px-6 py-24 md:px-12">
       <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
-        <div>
+        <Reveal>
           <h2 className="font-display text-4xl font-bold md:text-5xl">Customer Support Desk</h2>
           <p className="mt-5 text-lg text-ink/80">
             A dashboard where a support team handles live chat and email in one place. It has a ticket inbox with filters, customer details, tags, an action log and live stats.
           </p>
           <p className="mt-4 text-ink/80">I designed and built it, and I also know how the work feels from the agent&apos;s side. That is why the screens are quick to read when the queue is busy.</p>
           <p className="mt-4 text-sm text-ink/60">Demo project with sample data.</p>
-        </div>
-        <ChatDemo />
+        </Reveal>
+        <Reveal delay={0.15}>
+          <Tilt>
+            <ChatDemo />
+          </Tilt>
+        </Reveal>
       </div>
-      <div className="mx-auto mt-16 max-w-5xl overflow-hidden rounded-3xl bg-ink shadow-xl shadow-ink/20">
+      <Reveal className="mx-auto mt-16 max-w-5xl overflow-hidden rounded-3xl bg-ink shadow-xl shadow-ink/20">
         <video controls preload="metadata" poster="/support-desk.jpg" className="w-full">
           <source src="/support-desk-demo.mp4" type="video/mp4" />
         </video>
-      </div>
+      </Reveal>
     </section>
   );
 }

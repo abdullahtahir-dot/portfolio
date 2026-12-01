@@ -3,6 +3,9 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { me, roles } from "@/lib/data";
 
+const headline = "Your website, your support desk and your billing, handled by one person.";
+const words = headline.split(" ");
+
 export default function Hero() {
   const [i, setI] = useState(0);
   const role = roles[i];
@@ -18,14 +21,20 @@ export default function Hero() {
         <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-lg text-ink/70">
           {me.name} · {me.location}
         </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl"
-        >
-          Your website, your support desk and your billing, handled by one person.
-        </motion.h1>
+        <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl" aria-label={headline}>
+          {words.map((w, idx) => (
+            <span key={idx} aria-hidden className="-mb-[0.12em] mr-[0.25em] inline-block overflow-hidden pb-[0.12em] align-top">
+              <motion.span
+                className={`inline-block ${idx >= words.length - 2 ? "gradient-text" : ""}`}
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.15 + idx * 0.07, ease: "easeOut" }}
+              >
+                {w}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-12">
           <div role="tablist" aria-label="What I do" className="inline-flex flex-wrap gap-1 rounded-full bg-ink/5 p-1">
@@ -51,9 +60,9 @@ export default function Hero() {
                 <p className="text-2xl leading-snug md:text-3xl">{role.line}</p>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {role.points.map((p) => (
-                    <li key={p} className="border-l-4 py-1 pl-4" style={{ borderColor: role.color }}>
+                    <motion.li key={p} whileHover={{ x: 8 }} transition={{ type: "spring", stiffness: 300 }} className="cursor-default border-l-4 py-1 pl-4" style={{ borderColor: role.color }}>
                       {p}
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </motion.div>
@@ -61,12 +70,12 @@ export default function Hero() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={me.upwork} target="_blank" rel="noreferrer" className="rounded-full bg-ink px-6 py-3 font-semibold text-white transition hover:bg-ink/85">
+            <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} href={me.upwork} target="_blank" rel="noreferrer" className="rounded-full bg-ink px-6 py-3 font-semibold text-white shadow-lg shadow-ink/20">
               Hire me on Upwork
-            </a>
-            <a href="#contact" className="rounded-full border-2 border-ink px-6 py-3 font-semibold transition hover:bg-ink hover:text-white">
+            </motion.a>
+            <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} href="#contact" className="rounded-full border-2 border-ink px-6 py-3 font-semibold transition-colors hover:bg-ink hover:text-white">
               Send a message
-            </a>
+            </motion.a>
           </div>
         </motion.div>
       </div>
