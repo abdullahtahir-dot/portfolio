@@ -3,6 +3,7 @@ export const me = {
   name: "Abdullah Tahir",
   location: "Pakistan",
   email: "sardaarabdullah301@gmail.com",
+  linkedin: "https://www.linkedin.com/in/abdullah-tahir-2572a0449",
   upwork: "https://www.upwork.com/freelancers/~011b240d6e3600e058",
 };
 
